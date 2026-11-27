@@ -13,7 +13,8 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from delhi_aqi.modeling.aqi import (
-    HORIZON, POLLUTANTS, aqi_category, aqi_from_concentrations, predict_concentrations, prepare,
+    HORIZON, POLLUTANTS, add_history_features, aqi_category, aqi_from_concentrations,
+    predict_concentrations, prepare,
 )
 from delhi_aqi.paths import AQI_MODEL, AQI_PREDICTIONS, CONTINUOUS_HOURLY
 
@@ -32,7 +33,8 @@ def fit_model(features, targets, training, estimator):
 
 
 def train(data, model_path, predictions_path):
-    features, targets, past = prepare(data)
+    base_features, targets, past = prepare(data, extended=False)
+    features = add_history_features(base_features)
     issue = features.index
     target_end = issue + pd.Timedelta(hours=HORIZON)
     val_start = issue[int(len(issue) * 0.70)]
@@ -46,31 +48,44 @@ def train(data, model_path, predictions_path):
 
     actual_aqi, _ = aqi_from_concentrations(targets)
     baseline_aqi, _ = aqi_from_concentrations(past)
-    candidates = {
-        "Ridge": lambda: Ridge(alpha=10),
-        "Gradient boosting": lambda: HistGradientBoostingRegressor(
-            max_iter=250, max_leaf_nodes=15, min_samples_leaf=30,
-            learning_rate=0.04, early_stopping=False, random_state=42,
-        ),
-    }
-    validation_scores = {}
-    models = {}
     with threadpool_limits(limits=2):
-        for name, estimator in candidates.items():
-            model = fit_model(features, targets, training, estimator)
-            predicted = predict_concentrations(model, features.loc[validation])
+        ridge = fit_model(base_features, targets, training, lambda: Ridge(alpha=10))
+        boosting = fit_model(features, targets, training, lambda: HistGradientBoostingRegressor(
+            loss="absolute_error", max_iter=230, max_leaf_nodes=9, min_samples_leaf=90,
+            learning_rate=0.045, early_stopping=False, random_state=42,
+        ))
+        blend = {
+            "members": (ridge, boosting),
+            "feature_columns": list(features.columns),
+            "horizon_hours": HORIZON,
+        }
+        models = {"Ridge": ridge, "Ridge + gradient boosting": blend}
+        actual_validation = actual_aqi.loc[validation]
+        validation_scores = {}
+        for name, candidate in models.items():
+            predicted = predict_concentrations(candidate, features.loc[validation])
             score, _ = aqi_from_concentrations(predicted)
-            validation_scores[name] = mean_absolute_error(actual_aqi.loc[validation], score)
-            models[name] = model
-            print(f"Validation {name} AQI MAE: {validation_scores[name]:.2f}")
-        winner = min(validation_scores, key=validation_scores.get)
+            mae = mean_absolute_error(actual_validation, score)
+            accuracy = aqi_category(actual_validation).eq(aqi_category(score)).mean()
+            validation_scores[name] = (mae, accuracy)
+            print(f"Validation {name}: AQI MAE {mae:.2f}, category accuracy {accuracy:.1%}")
+
+        original_mae, original_accuracy = validation_scores["Ridge"]
+        blend_mae, blend_accuracy = validation_scores["Ridge + gradient boosting"]
+        winner = "Ridge + gradient boosting" if (
+            blend_mae < original_mae and blend_accuracy >= original_accuracy
+        ) else "Ridge"
         model = models[winner]
         predicted = predict_concentrations(model, features.loc[test])
+        ridge_prediction, _ = aqi_from_concentrations(predict_concentrations(ridge, features.loc[test]))
 
     scored, subs = aqi_from_concentrations(predicted)
     actual = actual_aqi.loc[test]
     baseline = baseline_aqi.loc[test]
-    for name, forecast in [(winner, scored), ("Past 24-hour AQI persistence", baseline)]:
+    comparisons = [(winner, scored), ("Past 24-hour AQI persistence", baseline)]
+    if winner != "Ridge":
+        comparisons.insert(1, ("Ridge", ridge_prediction))
+    for name, forecast in comparisons:
         accuracy = aqi_category(actual).eq(aqi_category(forecast)).mean()
         print(f"Test {name}: AQI MAE {mean_absolute_error(actual, forecast):.2f}, "
               f"RMSE {root_mean_squared_error(actual, forecast):.2f}, category accuracy {accuracy:.1%}")

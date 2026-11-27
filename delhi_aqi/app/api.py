@@ -1,18 +1,20 @@
 """Serve the trained Delhi AQI model and its held-out evaluation."""
 
+import logging
 import os
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
+from threading import Thread
 from typing import Annotated
 
 import joblib
-import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 
-from delhi_aqi.modeling.aqi import aqi_category, aqi_from_concentrations, prepare, predict_concentrations
-
+from delhi_aqi.data.refresh import refresh_from_environment
+from delhi_aqi.modeling.aqi import aqi_category, forecast_payload
 from delhi_aqi.paths import AQI_MODEL, AQI_PREDICTIONS, CONTINUOUS_HOURLY
 
 
@@ -23,7 +25,28 @@ if artifact_directory:
     AQI_MODEL = directory / AQI_MODEL.name
     AQI_PREDICTIONS = directory / AQI_PREDICTIONS.name
 TZ = "Asia/Kolkata"
-app = FastAPI(title="Delhi Air Forecast", version="1.0")
+logger = logging.getLogger("uvicorn.error")
+
+
+def refresh_on_startup():
+    try:
+        result = refresh_from_environment()
+        if result is not None:
+            logger.info("Published refreshed AQI forecast through %s.", result["window_end"])
+    except Exception:
+        logger.exception("OpenAQ startup refresh failed. The last published forecast remains available.")
+
+
+@asynccontextmanager
+async def lifespan(app):
+    if os.environ.get("OPENAQ_API_KEY"):
+        Thread(target=refresh_on_startup, name="openaq-refresh", daemon=True).start()
+    else:
+        logger.warning("OpenAQ startup refresh skipped. OPENAQ_API_KEY is missing.")
+    yield
+
+
+app = FastAPI(title="Delhi Air Forecast", version="1.0", lifespan=lifespan)
 
 
 def file_revision(path):
@@ -33,36 +56,9 @@ def file_revision(path):
 
 @lru_cache(maxsize=1)
 def forecast_snapshot(source_revision, model_revision):
-    hourly = pd.read_csv(source_revision[0]).tail(169)
+    hourly = pd.read_csv(source_revision[0])
     bundle = joblib.load(model_revision[0])
-    features, _, _ = prepare(hourly)
-    latest = features.loc[:, bundle["feature_columns"]].tail(1)
-    if latest.empty or latest.isna().any().any():
-        raise ValueError("At least 169 consecutive source hours are required.")
-    concentrations = predict_concentrations(bundle, latest)
-    score, subindices = aqi_from_concentrations(concentrations)
-    if not np.isfinite(score.iloc[0]):
-        raise ValueError("The model did not produce a valid AQI.")
-    issue = latest.index[0].tz_convert(TZ)
-    end = issue + pd.Timedelta(hours=bundle["horizon_hours"])
-    return {
-        "location": "Delhi",
-        "issue_time": issue.isoformat(),
-        "window_end": end.isoformat(),
-        "source_hour_start": (issue - pd.Timedelta(hours=1)).isoformat(),
-        "horizon_hours": bundle["horizon_hours"],
-        "aqi": int(score.iloc[0]),
-        "category": str(aqi_category(score).iloc[0]),
-        "model": bundle["estimator_name"],
-        "pollutants": [
-            {
-                "name": name,
-                "concentration_ug_m3": round(float(concentrations[name].iloc[0]), 2),
-                "subindex": int(subindices[name].iloc[0]),
-            }
-            for name in concentrations
-        ],
-    }
+    return forecast_payload(hourly, bundle)
 
 
 @lru_cache(maxsize=1)

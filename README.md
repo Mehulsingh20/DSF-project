@@ -49,3 +49,15 @@ The repository includes the datasets and model needed to run the app. To regener
 Run `.venv/bin/python -m delhi_aqi.modeling.train_aqi --predict` for a forecast from the latest stored observation. Run `.venv/bin/python -m delhi_aqi.modeling.train_pm25` to train the separate hourly PM₂.₅ forecast. Use `--help` on each command to see its path overrides.
 
 To fetch OpenAQ measurements, supply `OPENAQ_API_KEY` through your shell environment and run `.venv/bin/python -u -m delhi_aqi.data.extract`. Extraction skips files already present, so use `--output` with a new directory to download a fresh snapshot, then pass that directory to aggregation with `--source`.
+
+## Refresh OpenAQ at server startup
+
+Set `OPENAQ_API_KEY` in the environment that starts FastAPI, then start it using the command above. The key stays in the backend process. FastAPI starts a background refresh and can serve the last saved forecast while the refresh runs. If the key is missing or OpenAQ fails, check the server log for the refresh status.
+
+The refresh fetches completed hours for sensors already in the raw history, starting two days before the last published hour to catch late readings. It merges readings by sensor and timestamp and reruns aggregation, coverage filtering, and gap filling. The app publishes an updated rolling 24-hour forecast once there is a newer hour with at least five contributing stations for each AQI pollutant. The dashboard labels the forecast window using the newest hour that meets this rule.
+
+Set `AQI_RAW_DIR` to use a different sensor-history directory. If `AQI_DATA_DIR` is set, the refresh reads the model and continuous CSV from that directory and writes updated CSVs there. To catch up manually without restarting the server, use the same environment and run:
+
+```sh
+.venv/bin/python -u -m delhi_aqi.data.refresh
+```

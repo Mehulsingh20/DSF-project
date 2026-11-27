@@ -46,7 +46,26 @@ def aqi_category(aqi):
     return pd.cut(aqi, bins=[-1, 50, 100, 200, 300, 400, 500], labels=CATEGORIES)
 
 
-def prepare(data):
+def add_history_features(features):
+    """Summarize recent pollution and weather using data available at issue time."""
+    columns = (
+        "pm25_ug_m3_median", "pm10_ug_m3_median", "no2_ppb_median",
+        "wind_speed_m_s_median", "temperature_c_median", "relativehumidity_pct_median",
+        "co_ppb_median", "nox_ppb_median",
+    )
+    history = {}
+    for name in columns:
+        values = features[name]
+        for hours in (3, 12, 24, 48, 72, 168):
+            history[f"{name}_mean{hours}"] = values.rolling(hours).mean()
+        for hours in (24, 72):
+            history[f"{name}_std{hours}"] = values.rolling(hours).std()
+        for hours in (6, 24):
+            history[f"{name}_delta{hours}"] = values - values.shift(hours)
+    return pd.concat([features, pd.DataFrame(history, index=features.index)], axis=1)
+
+
+def prepare(data, *, extended=True):
     features = forecast_features(data)
     values = data[list(POLLUTANTS.values())].set_axis(features.index)
     values.columns = list(POLLUTANTS)
@@ -64,12 +83,49 @@ def prepare(data):
         features[f"past_24h_{pollutant}_observed_hours"] = (
             (~flags[pollutant]).rolling(HORIZON).sum()
         )
-    return features, targets, past
+    return (add_history_features(features) if extended else features), targets, past
 
 
 def predict_concentrations(model, features):
+    if "members" in model:
+        ridge, boosting = model["members"]
+        return 0.5 * (predict_concentrations(ridge, features) + predict_concentrations(boosting, features))
+    features = features.loc[:, model["feature_columns"]]
     predictions = {
         pollutant: pipeline.predict(features).clip(min=0)
         for pollutant, pipeline in model["pipelines"].items()
     }
     return pd.DataFrame(predictions, index=features.index)
+
+
+def forecast_payload(hourly, bundle):
+    """Return the shared API and daily-job forecast from the latest completed hour."""
+    hourly = hourly.tail(169)
+    features, _, _ = prepare(hourly)
+    latest = features.loc[:, bundle["feature_columns"]].tail(1)
+    if latest.empty or latest.isna().any().any():
+        raise ValueError("At least 169 consecutive source hours are required.")
+    concentrations = predict_concentrations(bundle, latest)
+    score, subindices = aqi_from_concentrations(concentrations)
+    if not np.isfinite(score.iloc[0]):
+        raise ValueError("The model did not produce a valid AQI.")
+    issue = latest.index[0].tz_convert("Asia/Kolkata")
+    end = issue + pd.Timedelta(hours=bundle["horizon_hours"])
+    return {
+        "location": "Delhi",
+        "issue_time": issue.isoformat(),
+        "window_end": end.isoformat(),
+        "source_hour_start": (issue - pd.Timedelta(hours=1)).isoformat(),
+        "horizon_hours": bundle["horizon_hours"],
+        "aqi": int(score.iloc[0]),
+        "category": str(aqi_category(score).iloc[0]),
+        "model": bundle["estimator_name"],
+        "pollutants": [
+            {
+                "name": name,
+                "concentration_ug_m3": round(float(concentrations[name].iloc[0]), 2),
+                "subindex": int(subindices[name].iloc[0]),
+            }
+            for name in concentrations
+        ],
+    }

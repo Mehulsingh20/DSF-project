@@ -29,7 +29,7 @@ def get(session, endpoint, params):
         if response.status_code == 429:
             time.sleep(int(response.headers.get("x-ratelimit-reset", 60)) + 1)
             continue
-        if response.status_code >= 500:
+        if response.status_code == 408 or response.status_code >= 500:
             time.sleep(5 * (attempt + 1))
             continue
         response.raise_for_status()
@@ -82,6 +82,16 @@ def fetch_sensor(session, sensor_id, start, end):
         page += 1
 
 
+def sensor_frame(observations, sensor):
+    frame = pd.DataFrame([{
+        "datetime_utc": row["period"]["datetimeFrom"]["utc"],
+        "datetime_local": row["period"]["datetimeFrom"]["local"],
+        "value": row["value"],
+        **sensor,
+    } for row in observations])
+    return frame.drop_duplicates("datetime_utc").sort_values("datetime_utc")
+
+
 def download(session, output, years):
     end = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
     start = end - timedelta(days=365 * years)
@@ -106,13 +116,7 @@ def download(session, output, years):
         if not observations:
             print(f"{prefix} · no data")
             continue
-        frame = pd.DataFrame([{
-            "datetime_utc": row["period"]["datetimeFrom"]["utc"],
-            "datetime_local": row["period"]["datetimeFrom"]["local"],
-            "value": row["value"],
-            **sensor,
-        } for row in observations])
-        frame = frame.drop_duplicates("datetime_utc").sort_values("datetime_utc")
+        frame = sensor_frame(observations, sensor)
         frame.to_csv(path, index=False)
         print(f"{prefix} · saved {len(frame):,} rows")
 
