@@ -1,0 +1,293 @@
+location_id,station,sensor_id,parameter,units
+16,Civil Lines,33,co,µg/m³
+16,Civil Lines,32,no2,µg/m³
+16,Civil Lines,31,pm10,µg/m³
+16,Civil Lines,34,pm25,µg/m³
+17,"R K Puram, Delhi - DPCC",12234782,co,ppb
+17,"R K Puram, Delhi - DPCC",392,co,µg/m³
+17,"R K Puram, Delhi - DPCC",12234783,no,ppb
+17,"R K Puram, Delhi - DPCC",12234784,no2,ppb
+17,"R K Puram, Delhi - DPCC",36,no2,µg/m³
+17,"R K Puram, Delhi - DPCC",14340713,nox,ppb
+17,"R K Puram, Delhi - DPCC",394,o3,µg/m³
+17,"R K Puram, Delhi - DPCC",12234785,o3,µg/m³
+17,"R K Puram, Delhi - DPCC",12234786,pm10,µg/m³
+17,"R K Puram, Delhi - DPCC",399,pm10,µg/m³
+17,"R K Puram, Delhi - DPCC",12234787,pm25,µg/m³
+17,"R K Puram, Delhi - DPCC",35,pm25,µg/m³
+17,"R K Puram, Delhi - DPCC",12234788,relativehumidity,%
+17,"R K Puram, Delhi - DPCC",393,so2,µg/m³
+17,"R K Puram, Delhi - DPCC",12234789,so2,ppb
+17,"R K Puram, Delhi - DPCC",12234790,temperature,c
+17,"R K Puram, Delhi - DPCC",14340714,wind_direction,deg
+17,"R K Puram, Delhi - DPCC",14340715,wind_speed,m/s
+5404,"Pusa, Delhi - IMD",14086,co,µg/m³
+5404,"Pusa, Delhi - IMD",12234697,co,ppb
+5404,"Pusa, Delhi - IMD",12234698,no,ppb
+5404,"Pusa, Delhi - IMD",14084,no2,µg/m³
+5404,"Pusa, Delhi - IMD",12234699,no2,ppb
+5404,"Pusa, Delhi - IMD",14340700,nox,ppb
+5404,"Pusa, Delhi - IMD",12234700,o3,µg/m³
+5404,"Pusa, Delhi - IMD",14085,pm10,µg/m³
+5404,"Pusa, Delhi - IMD",12234701,pm10,µg/m³
+5404,"Pusa, Delhi - IMD",14087,pm25,µg/m³
+5404,"Pusa, Delhi - IMD",12234702,pm25,µg/m³
+5586,"Sirifort, Delhi - CPCB",12234764,co,ppb
+5586,"Sirifort, Delhi - CPCB",12234765,no,ppb
+5586,"Sirifort, Delhi - CPCB",12234766,no2,ppb
+5586,"Sirifort, Delhi - CPCB",14340707,nox,ppb
+5586,"Sirifort, Delhi - CPCB",12234767,o3,µg/m³
+5586,"Sirifort, Delhi - CPCB",12234768,pm10,µg/m³
+5586,"Sirifort, Delhi - CPCB",12234769,pm25,µg/m³
+5586,"Sirifort, Delhi - CPCB",12234770,relativehumidity,%
+5586,"Sirifort, Delhi - CPCB",12234771,so2,ppb
+5586,"Sirifort, Delhi - CPCB",12234772,temperature,c
+5586,"Sirifort, Delhi - CPCB",14340708,wind_direction,deg
+5586,"Sirifort, Delhi - CPCB",14340709,wind_speed,m/s
+5610,"North Campus, DU, Delhi - IMD",12234685,co,ppb
+5610,"North Campus, DU, Delhi - IMD",14909,co,µg/m³
+5610,"North Campus, DU, Delhi - IMD",12234686,no,ppb
+5610,"North Campus, DU, Delhi - IMD",12234687,no2,ppb
+5610,"North Campus, DU, Delhi - IMD",14902,no2,µg/m³
+5610,"North Campus, DU, Delhi - IMD",14340698,nox,ppb
+5610,"North Campus, DU, Delhi - IMD",12234688,o3,µg/m³
+5610,"North Campus, DU, Delhi - IMD",14889,o3,µg/m³
+5610,"North Campus, DU, Delhi - IMD",2007703,o3,ppm
+5610,"North Campus, DU, Delhi - IMD",12234689,pm10,µg/m³
+5610,"North Campus, DU, Delhi - IMD",14886,pm10,µg/m³
+5610,"North Campus, DU, Delhi - IMD",12234690,pm25,µg/m³
+5610,"North Campus, DU, Delhi - IMD",14860,pm25,µg/m³
+5613,"ITO, New Delhi - CPCB",12234748,co,ppb
+5613,"ITO, New Delhi - CPCB",17782,co,µg/m³
+5613,"ITO, New Delhi - CPCB",12234749,no,ppb
+5613,"ITO, New Delhi - CPCB",12234750,no2,ppb
+5613,"ITO, New Delhi - CPCB",14866,no2,µg/m³
+5613,"ITO, New Delhi - CPCB",14341687,nox,ppb
+5613,"ITO, New Delhi - CPCB",12234751,o3,µg/m³
+5613,"ITO, New Delhi - CPCB",17785,o3,µg/m³
+5613,"ITO, New Delhi - CPCB",12234752,pm10,µg/m³
+5613,"ITO, New Delhi - CPCB",14869,pm10,µg/m³
+5613,"ITO, New Delhi - CPCB",14878,pm25,µg/m³
+5613,"ITO, New Delhi - CPCB",12234753,pm25,µg/m³
+5613,"ITO, New Delhi - CPCB",17781,so2,µg/m³
+5613,"ITO, New Delhi - CPCB",12234754,so2,ppb
+5627,"CRRI Mathura Road, New Delhi - IMD",15098,co,µg/m³
+5627,"CRRI Mathura Road, New Delhi - IMD",12234673,co,ppb
+5627,"CRRI Mathura Road, New Delhi - IMD",12234674,no,ppb
+5627,"CRRI Mathura Road, New Delhi - IMD",15082,no2,µg/m³
+5627,"CRRI Mathura Road, New Delhi - IMD",12234675,no2,ppb
+5627,"CRRI Mathura Road, New Delhi - IMD",14340696,nox,ppb
+5627,"CRRI Mathura Road, New Delhi - IMD",12234676,o3,µg/m³
+5627,"CRRI Mathura Road, New Delhi - IMD",15063,o3,µg/m³
+5627,"CRRI Mathura Road, New Delhi - IMD",12234677,pm10,µg/m³
+5627,"CRRI Mathura Road, New Delhi - IMD",14946,pm10,µg/m³
+5627,"CRRI Mathura Road, New Delhi - IMD",12234678,pm25,µg/m³
+5627,"CRRI Mathura Road, New Delhi - IMD",14935,pm25,µg/m³
+5630,"Shadipur, Delhi - CPCB",15119,co,µg/m³
+5630,"Shadipur, Delhi - CPCB",12234721,co,ppb
+5630,"Shadipur, Delhi - CPCB",12234722,no,ppb
+5630,"Shadipur, Delhi - CPCB",12234723,no2,ppb
+5630,"Shadipur, Delhi - CPCB",15053,no2,µg/m³
+5630,"Shadipur, Delhi - CPCB",14341721,nox,ppb
+5630,"Shadipur, Delhi - CPCB",12234724,o3,µg/m³
+5630,"Shadipur, Delhi - CPCB",15011,o3,µg/m³
+5630,"Shadipur, Delhi - CPCB",36210,pm10,µg/m³
+5630,"Shadipur, Delhi - CPCB",12234725,pm10,µg/m³
+5630,"Shadipur, Delhi - CPCB",14959,pm25,µg/m³
+5630,"Shadipur, Delhi - CPCB",12234726,pm25,µg/m³
+5630,"Shadipur, Delhi - CPCB",12234727,relativehumidity,%
+5630,"Shadipur, Delhi - CPCB",14952,so2,µg/m³
+5630,"Shadipur, Delhi - CPCB",12234728,so2,ppb
+5630,"Shadipur, Delhi - CPCB",12234729,temperature,c
+5630,"Shadipur, Delhi - CPCB",14341722,wind_direction,deg
+5630,"Shadipur, Delhi - CPCB",14341723,wind_speed,m/s
+5634,"Lodhi Road, New Delhi - IMD",12234709,co,ppb
+5634,"Lodhi Road, New Delhi - IMD",14978,co,µg/m³
+5634,"Lodhi Road, New Delhi - IMD",12234710,no,ppb
+5634,"Lodhi Road, New Delhi - IMD",12234711,no2,ppb
+5634,"Lodhi Road, New Delhi - IMD",14980,no2,µg/m³
+5634,"Lodhi Road, New Delhi - IMD",14340702,nox,ppb
+5634,"Lodhi Road, New Delhi - IMD",12234712,o3,µg/m³
+5634,"Lodhi Road, New Delhi - IMD",14981,o3,µg/m³
+5634,"Lodhi Road, New Delhi - IMD",14983,pm10,µg/m³
+5634,"Lodhi Road, New Delhi - IMD",12234713,pm10,µg/m³
+5634,"Lodhi Road, New Delhi - IMD",12234714,pm25,µg/m³
+5634,"Lodhi Road, New Delhi - IMD",14984,pm25,µg/m³
+6356,"Pusa, Delhi - DPCC",12235316,co,ppb
+6356,"Pusa, Delhi - DPCC",12235317,no,ppb
+6356,"Pusa, Delhi - DPCC",12235318,no2,ppb
+6356,"Pusa, Delhi - DPCC",14340817,nox,ppb
+6356,"Pusa, Delhi - DPCC",12235319,o3,µg/m³
+6356,"Pusa, Delhi - DPCC",12235320,pm10,µg/m³
+6356,"Pusa, Delhi - DPCC",12235321,pm25,µg/m³
+6356,"Pusa, Delhi - DPCC",12235322,relativehumidity,%
+6356,"Pusa, Delhi - DPCC",12235323,so2,ppb
+6356,"Pusa, Delhi - DPCC",12235324,temperature,c
+6356,"Pusa, Delhi - DPCC",14340818,wind_direction,deg
+6356,"Pusa, Delhi - DPCC",14340819,wind_speed,m/s
+6358,"Mandir Marg, New Delhi - DPCC",17772,co,µg/m³
+6358,"Mandir Marg, New Delhi - DPCC",12234773,co,ppb
+6358,"Mandir Marg, New Delhi - DPCC",12234774,no,ppb
+6358,"Mandir Marg, New Delhi - DPCC",17773,no2,µg/m³
+6358,"Mandir Marg, New Delhi - DPCC",12234775,no2,ppb
+6358,"Mandir Marg, New Delhi - DPCC",14340710,nox,ppb
+6358,"Mandir Marg, New Delhi - DPCC",12234776,o3,µg/m³
+6358,"Mandir Marg, New Delhi - DPCC",17777,o3,µg/m³
+6358,"Mandir Marg, New Delhi - DPCC",17775,pm10,µg/m³
+6358,"Mandir Marg, New Delhi - DPCC",12234777,pm10,µg/m³
+6358,"Mandir Marg, New Delhi - DPCC",17770,pm25,µg/m³
+6358,"Mandir Marg, New Delhi - DPCC",12234778,pm25,µg/m³
+6358,"Mandir Marg, New Delhi - DPCC",12234779,relativehumidity,%
+6358,"Mandir Marg, New Delhi - DPCC",12234780,so2,ppb
+6358,"Mandir Marg, New Delhi - DPCC",17779,so2,µg/m³
+6358,"Mandir Marg, New Delhi - DPCC",12234781,temperature,c
+6358,"Mandir Marg, New Delhi - DPCC",14340711,wind_direction,deg
+6358,"Mandir Marg, New Delhi - DPCC",14340712,wind_speed,m/s
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",19901,co,µg/m³
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",12235042,co,ppb
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",12235043,no,ppb
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",12235044,no2,ppb
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",19902,no2,µg/m³
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",14340752,nox,ppb
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",19903,o3,µg/m³
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",12235045,o3,µg/m³
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",19904,pm10,µg/m³
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",12235046,pm10,µg/m³
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",12235047,pm25,µg/m³
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",19900,pm25,µg/m³
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",12235048,relativehumidity,%
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",19899,so2,µg/m³
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",12235049,so2,ppb
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",12235050,temperature,c
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",14340753,wind_direction,deg
+6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",14340754,wind_speed,m/s
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",12235033,co,ppb
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",20015,co,µg/m³
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",12235034,no,ppb
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",20017,no2,µg/m³
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",12235035,no2,ppb
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",14340749,nox,ppb
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",12235036,o3,µg/m³
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",20018,o3,µg/m³
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",20019,pm10,µg/m³
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",12235037,pm10,µg/m³
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",12235038,pm25,µg/m³
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",20020,pm25,µg/m³
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",12235039,relativehumidity,%
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",20021,so2,µg/m³
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",12235040,so2,ppb
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",12235041,temperature,c
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",14340750,wind_direction,deg
+6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",14340751,wind_speed,m/s
+6960,"Patparganj, Delhi - DPCC",12235096,co,ppb
+6960,"Patparganj, Delhi - DPCC",12235097,no,ppb
+6960,"Patparganj, Delhi - DPCC",20037,no2,µg/m³
+6960,"Patparganj, Delhi - DPCC",12235098,no2,ppb
+6960,"Patparganj, Delhi - DPCC",14340769,nox,ppb
+6960,"Patparganj, Delhi - DPCC",20039,o3,µg/m³
+6960,"Patparganj, Delhi - DPCC",12235099,o3,µg/m³
+6960,"Patparganj, Delhi - DPCC",20040,pm10,µg/m³
+6960,"Patparganj, Delhi - DPCC",12235100,pm10,µg/m³
+6960,"Patparganj, Delhi - DPCC",20049,pm25,µg/m³
+6960,"Patparganj, Delhi - DPCC",12235101,pm25,µg/m³
+6960,"Patparganj, Delhi - DPCC",12235102,relativehumidity,%
+6960,"Patparganj, Delhi - DPCC",12235103,so2,ppb
+6960,"Patparganj, Delhi - DPCC",20055,so2,µg/m³
+6960,"Patparganj, Delhi - DPCC",12235104,temperature,c
+6960,"Patparganj, Delhi - DPCC",14340770,wind_direction,deg
+6960,"Patparganj, Delhi - DPCC",14340771,wind_speed,m/s
+8365,"Nehru Nagar, Delhi - DPCC",12235078,co,ppb
+8365,"Nehru Nagar, Delhi - DPCC",34799,co,µg/m³
+8365,"Nehru Nagar, Delhi - DPCC",12235079,no,ppb
+8365,"Nehru Nagar, Delhi - DPCC",12235080,no2,ppb
+8365,"Nehru Nagar, Delhi - DPCC",24303,no2,µg/m³
+8365,"Nehru Nagar, Delhi - DPCC",14340764,nox,ppb
+8365,"Nehru Nagar, Delhi - DPCC",35017,o3,µg/m³
+8365,"Nehru Nagar, Delhi - DPCC",12235081,o3,µg/m³
+8365,"Nehru Nagar, Delhi - DPCC",35012,pm10,µg/m³
+8365,"Nehru Nagar, Delhi - DPCC",12235082,pm10,µg/m³
+8365,"Nehru Nagar, Delhi - DPCC",12235083,pm25,µg/m³
+8365,"Nehru Nagar, Delhi - DPCC",35010,pm25,µg/m³
+8365,"Nehru Nagar, Delhi - DPCC",12235084,relativehumidity,%
+8365,"Nehru Nagar, Delhi - DPCC",12235085,so2,ppb
+8365,"Nehru Nagar, Delhi - DPCC",35009,so2,µg/m³
+8365,"Nehru Nagar, Delhi - DPCC",12235086,temperature,c
+8365,"Nehru Nagar, Delhi - DPCC",14341775,wind_direction,deg
+8365,"Nehru Nagar, Delhi - DPCC",14340765,wind_speed,m/s
+8917,"Ashok Vihar, Delhi - DPCC",12234997,co,ppb
+8917,"Ashok Vihar, Delhi - DPCC",34762,co,µg/m³
+8917,"Ashok Vihar, Delhi - DPCC",12234998,no,ppb
+8917,"Ashok Vihar, Delhi - DPCC",34768,no2,µg/m³
+8917,"Ashok Vihar, Delhi - DPCC",12234999,no2,ppb
+8917,"Ashok Vihar, Delhi - DPCC",14340737,nox,ppb
+8917,"Ashok Vihar, Delhi - DPCC",12235000,o3,µg/m³
+8917,"Ashok Vihar, Delhi - DPCC",34782,o3,µg/m³
+8917,"Ashok Vihar, Delhi - DPCC",12235001,pm10,µg/m³
+8917,"Ashok Vihar, Delhi - DPCC",34785,pm10,µg/m³
+8917,"Ashok Vihar, Delhi - DPCC",12235002,pm25,µg/m³
+8917,"Ashok Vihar, Delhi - DPCC",26032,pm25,µg/m³
+8917,"Ashok Vihar, Delhi - DPCC",12235003,relativehumidity,%
+8917,"Ashok Vihar, Delhi - DPCC",12235004,so2,ppb
+8917,"Ashok Vihar, Delhi - DPCC",34786,so2,µg/m³
+8917,"Ashok Vihar, Delhi - DPCC",12235005,temperature,c
+8917,"Ashok Vihar, Delhi - DPCC",14340738,wind_direction,deg
+8917,"Ashok Vihar, Delhi - DPCC",14340739,wind_speed,m/s
+10484,"Sri Aurobindo Marg, Delhi - DPCC",34761,co,µg/m³
+10484,"Sri Aurobindo Marg, Delhi - DPCC",12235307,co,ppb
+10484,"Sri Aurobindo Marg, Delhi - DPCC",12235308,no,ppb
+10484,"Sri Aurobindo Marg, Delhi - DPCC",34758,no2,µg/m³
+10484,"Sri Aurobindo Marg, Delhi - DPCC",12235309,no2,ppb
+10484,"Sri Aurobindo Marg, Delhi - DPCC",14340814,nox,ppb
+10484,"Sri Aurobindo Marg, Delhi - DPCC",34757,o3,µg/m³
+10484,"Sri Aurobindo Marg, Delhi - DPCC",12235310,o3,µg/m³
+10484,"Sri Aurobindo Marg, Delhi - DPCC",34781,pm10,µg/m³
+10484,"Sri Aurobindo Marg, Delhi - DPCC",12235311,pm10,µg/m³
+10484,"Sri Aurobindo Marg, Delhi - DPCC",34772,pm25,µg/m³
+10484,"Sri Aurobindo Marg, Delhi - DPCC",12235312,pm25,µg/m³
+10484,"Sri Aurobindo Marg, Delhi - DPCC",12235313,relativehumidity,%
+10484,"Sri Aurobindo Marg, Delhi - DPCC",12235314,so2,ppb
+10484,"Sri Aurobindo Marg, Delhi - DPCC",34759,so2,µg/m³
+10484,"Sri Aurobindo Marg, Delhi - DPCC",12235315,temperature,c
+10484,"Sri Aurobindo Marg, Delhi - DPCC",14340815,wind_direction,deg
+10484,"Sri Aurobindo Marg, Delhi - DPCC",14340816,wind_speed,m/s
+11603,"Chandni Chowk, Delhi - IITM",39414,co,µg/m³
+11603,"Chandni Chowk, Delhi - IITM",12236356,co,ppb
+11603,"Chandni Chowk, Delhi - IITM",12236357,no,ppb
+11603,"Chandni Chowk, Delhi - IITM",39412,no2,µg/m³
+11603,"Chandni Chowk, Delhi - IITM",12236358,no2,ppb
+11603,"Chandni Chowk, Delhi - IITM",14342050,nox,ppb
+11603,"Chandni Chowk, Delhi - IITM",12236359,o3,µg/m³
+11603,"Chandni Chowk, Delhi - IITM",39415,o3,µg/m³
+11603,"Chandni Chowk, Delhi - IITM",39411,pm10,µg/m³
+11603,"Chandni Chowk, Delhi - IITM",12236360,pm10,µg/m³
+11603,"Chandni Chowk, Delhi - IITM",39410,pm25,µg/m³
+11603,"Chandni Chowk, Delhi - IITM",12236361,pm25,µg/m³
+11603,"Chandni Chowk, Delhi - IITM",12236362,relativehumidity,%
+11603,"Chandni Chowk, Delhi - IITM",12236363,so2,ppb
+11603,"Chandni Chowk, Delhi - IITM",39413,so2,µg/m³
+11603,"Chandni Chowk, Delhi - IITM",12236364,temperature,c
+11603,"Chandni Chowk, Delhi - IITM",14342051,wind_direction,deg
+11603,"Chandni Chowk, Delhi - IITM",14342052,wind_speed,m/s
+11607,"Lodhi Road, Delhi - IITM",39437,co,µg/m³
+11607,"Lodhi Road, Delhi - IITM",12236374,no2,ppb
+11607,"Lodhi Road, Delhi - IITM",39435,no2,µg/m³
+11607,"Lodhi Road, Delhi - IITM",39438,o3,µg/m³
+11607,"Lodhi Road, Delhi - IITM",12236375,pm10,µg/m³
+11607,"Lodhi Road, Delhi - IITM",39434,pm10,µg/m³
+11607,"Lodhi Road, Delhi - IITM",39433,pm25,µg/m³
+11607,"Lodhi Road, Delhi - IITM",12236376,pm25,µg/m³
+11607,"Lodhi Road, Delhi - IITM",12236377,relativehumidity,%
+11607,"Lodhi Road, Delhi - IITM",39436,so2,µg/m³
+11607,"Lodhi Road, Delhi - IITM",12236378,so2,ppb
+11607,"Lodhi Road, Delhi - IITM",12236379,temperature,c
+11607,"Lodhi Road, Delhi - IITM",14342054,wind_direction,deg
+11607,"Lodhi Road, Delhi - IITM",14342055,wind_speed,m/s
+3409496,"New Moti Bagh, Delhi - MHUA",15646331,co,ppb
+3409496,"New Moti Bagh, Delhi - MHUA",15646332,no,ppb
+3409496,"New Moti Bagh, Delhi - MHUA",15646333,no2,ppb
+3409496,"New Moti Bagh, Delhi - MHUA",15646334,nox,ppb
+3409496,"New Moti Bagh, Delhi - MHUA",15646335,pm25,µg/m³
+3409496,"New Moti Bagh, Delhi - MHUA",15646336,relativehumidity,%
+3409496,"New Moti Bagh, Delhi - MHUA",15646337,temperature,c
+3409496,"New Moti Bagh, Delhi - MHUA",15646338,wind_direction,deg
+3409496,"New Moti Bagh, Delhi - MHUA",15646339,wind_speed,m/s
